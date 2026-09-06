@@ -7,17 +7,19 @@
 <meta property="og:image" content="share-preview.jpg">
 <meta property="og:image:alt" content="IMS V6 Code Assistant 使用手册">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23D55C28'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='bold' font-size='18' fill='%23FDEFD8'%3EV6%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="assets/plugin-icon.svg">
 <title>更新日志 - IMS V6 Code Assistant</title>
 <style>
 :root {
     color-scheme: light;
-    --text: #17181d;
-    --muted: #676e7c;
-    --line: rgba(23,24,29,0.1);
-    --blue: #315cf4;
-    --blue-soft: #eef1ff;
-    --orange: #e9632e;
+    --text: #1d1d1f;
+    --muted: #6e6e73;
+    --line: rgba(0,0,0,0.08);
+    --blue: #0071e3;
+    --blue-soft: #eaf3ff;
+    --accent: #e9632e;
     --surface: #ffffff;
+    --tile: #f5f5f7;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scrollbar-gutter: stable; }
@@ -26,15 +28,15 @@ body {
     min-height: 100vh;
     overflow-x: hidden;
     color: var(--text);
-    background: #f6f7f9;
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", "Segoe UI", "Microsoft YaHei", sans-serif;
     -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; }
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.08); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(59,130,246,0.2); }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.16); }
 .page-shell { position: relative; width: min(100% - 48px, 1120px); margin: 0 auto; padding: 124px 0 80px; }
 .page-shell::before {
     content: "";
@@ -44,7 +46,7 @@ a { color: inherit; }
     left: 50%;
     width: 100vw;
     height: 300px;
-    background: conic-gradient(from 222deg at 52% 44%, rgba(233,99,46,0.19), rgba(198,83,163,0.16), rgba(49,92,244,0.15), rgba(22,168,156,0.12), transparent 72%);
+    background: conic-gradient(from 222deg at 52% 44%, rgba(233,99,46,0.14), rgba(198,83,163,0.12), rgba(49,92,244,0.11), rgba(22,168,156,0.09), transparent 72%);
     filter: blur(52px);
     transform: translateX(-50%) skewY(-4deg);
     pointer-events: none;
@@ -55,12 +57,12 @@ a { color: inherit; }
     align-items: center;
     gap: 7px;
     margin-bottom: 14px;
-    color: var(--orange);
+    color: var(--accent);
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
 }
-.eyebrow-dot { width: 7px; height: 7px; border-radius: 2px; background: var(--orange); box-shadow: 0 0 0 4px rgba(233,99,46,0.11); }
-h1 { margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: 0; }
+.eyebrow-dot { width: 7px; height: 7px; border-radius: 2px; background: var(--accent); box-shadow: 0 0 0 4px rgba(233,99,46,0.12); }
+h1 { margin: 0; font-size: clamp(36px, 5vw, 48px); font-weight: 600; line-height: 1.12; letter-spacing: 0; }
 .notes-layout { display: grid; grid-template-columns: 168px minmax(0,1fr); gap: 36px; align-items: start; }
 .version-nav { position: sticky; top: 72px; }
 .version-nav-label { margin: 0 0 10px; color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; }
@@ -73,7 +75,7 @@ h1 { margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: 0; }
     bottom: 14px;
     left: 11px;
     width: 1px;
-    background: linear-gradient(to bottom, transparent, #cbd5e1 8%, #cbd5e1 92%, transparent);
+    background: linear-gradient(to bottom, transparent, #d2d2d7 8%, #d2d2d7 92%, transparent);
 }
 .version-link {
     position: relative;
@@ -96,8 +98,9 @@ h1 { margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: 0; }
     text-decoration: none;
     cursor: pointer;
 }
-.version-link:hover, .version-link.active { color: #24262f; background: rgba(255,255,255,0.7); }
-.version-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.version-link:hover { color: var(--text); background: rgba(0,0,0,0.03); }
+.version-link.active { color: var(--text); background: var(--tile); }
+.version-link:focus-visible { outline: 3px solid rgba(0,113,227,0.5); outline-offset: 2px; }
 .version-marker {
     position: relative;
     width: 22px;
@@ -111,17 +114,17 @@ h1 { margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: 0; }
     height: 7px;
     border: 2px solid #fff;
     border-radius: 50%;
-    background: #94a3b8;
-    box-shadow: 0 0 0 1px #cbd5e1;
+    background: #aeaeb2;
+    box-shadow: 0 0 0 1px #d2d2d7;
     transition: width 180ms ease, height 180ms ease, background 180ms ease, box-shadow 180ms ease;
 }
 .version-text { min-width: 0; }
-.version-link:hover .version-marker::before { background: #64748b; }
+.version-link:hover .version-marker::before { background: #8e8e93; }
 .version-link.active .version-marker::before {
     width: 10px;
     height: 10px;
-    background: var(--orange);
-    box-shadow: 0 0 0 3px #ffeadf, 0 1px 4px rgba(233,99,46,0.25);
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(233,99,46,0.15);
 }
 .version-link:first-child::after {
     content: attr(data-latest);
@@ -130,22 +133,23 @@ h1 { margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: 0; }
     color: #15803d;
     background: #ecfdf3;
     font-size: 9px;
+    font-weight: 600;
 }
 .release-list { min-width: 0; display: grid; gap: 16px; }
 .release-card {
     min-width: 0;
-    padding: 24px 28px;
-    border: 1px solid rgba(0,0,0,0.06);
-    border-radius: 8px;
-    background: var(--surface);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    padding: 28px 32px;
+    border: 1px solid transparent;
+    border-radius: 18px;
+    background: var(--tile);
+    box-shadow: none;
     scroll-margin-top: 88px;
 }
 .release-card.is-active {
-    border-color: rgba(49,92,244,0.18);
-    box-shadow: 0 12px 32px rgba(23,24,29,0.07);
+    border-color: transparent;
+    box-shadow: 0 0 0 1.5px rgba(233,99,46,0.4);
 }
-.release-card h3 { margin: 0 0 20px; font-size: 24px; line-height: 1.2; }
+.release-card h3 { margin: 0 0 20px; font-size: 24px; font-weight: 600; line-height: 1.2; }
 .release-card h4 {
     display: flex;
     align-items: center;
@@ -156,7 +160,7 @@ h1 { margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: 0; }
     text-transform: uppercase;
 }
 .release-card h4:first-of-type { margin-top: 0; }
-.release-card h4::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: #94a3b8; }
+.release-card h4::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: #c7c7cc; }
 .release-card h4.category-added { color: #15803d; }
 .release-card h4.category-added::before { background: #22c55e; }
 .release-card h4.category-changed { color: #1d4ed8; }
@@ -164,9 +168,9 @@ h1 { margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: 0; }
 .release-card h4.category-fixed { color: #b45309; }
 .release-card h4.category-fixed::before { background: #f59e0b; }
 .release-card ul { margin: 0; padding: 0; list-style: none; }
-.release-card li { position: relative; padding: 6px 0 6px 18px; color: #4b5563; font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
-.release-card li::before { content: ""; position: absolute; top: 15px; left: 2px; width: 5px; height: 5px; border-radius: 50%; background: #cbd5e1; }
-code { padding: 2px 5px; border: 1px solid #e5e7eb; border-radius: 4px; color: #334155; background: #f8fafc; font-family: Consolas, monospace; font-size: 0.92em; overflow-wrap: anywhere; }
+.release-card li { position: relative; padding: 6px 0 6px 18px; color: #424245; font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
+.release-card li::before { content: ""; position: absolute; top: 15px; left: 2px; width: 5px; height: 5px; border-radius: 50%; background: #d2d2d7; }
+code { padding: 2px 5px; border: 1px solid rgba(0,0,0,0.1); border-radius: 4px; color: #1d1d1f; background: #ffffff; font-family: Consolas, monospace; font-size: 0.92em; overflow-wrap: anywhere; }
 #rawNotes > hr, .release-card hr { display: none; }
 .site-footer { padding: 24px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: 12px; }
 @media (max-width: 760px) {
@@ -175,7 +179,7 @@ code { padding: 2px 5px; border: 1px solid #e5e7eb; border-radius: 4px; color: #
     h1 { font-size: 32px; }
     .page-header { margin-bottom: 28px; }
     .notes-layout { display: block; }
-    .version-nav { position: sticky; top: 60px; z-index: 20; margin: 0 -16px 14px; padding: 8px 16px; border-bottom: 1px solid var(--line); background: rgba(246,247,249,0.94); backdrop-filter: blur(16px); }
+    .version-nav { position: sticky; top: 60px; z-index: 20; margin: 0 -16px 14px; padding: 8px 16px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.94); backdrop-filter: blur(16px); }
     .version-nav::after {
         content: "";
         position: absolute;
@@ -185,7 +189,7 @@ code { padding: 2px 5px; border: 1px solid #e5e7eb; border-radius: 4px; color: #
         bottom: 1px;
         width: 38px;
         pointer-events: none;
-        background: linear-gradient(to right, rgba(246,247,249,0), rgba(246,247,249,0.98) 78%);
+        background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,0.98) 78%);
         opacity: 0;
         transition: opacity 180ms ease;
     }
@@ -247,7 +251,7 @@ code { padding: 2px 5px; border: 1px solid #e5e7eb; border-radius: 4px; color: #
 
 <main class="page-shell">
     <header class="page-header">
-        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-zh="当前插件版本 v1.2.6" data-en="Current plugin version v1.2.6">当前插件版本 v1.2.6</span></div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-zh="当前插件版本 v1.2.7" data-en="Current plugin version v1.2.7">当前插件版本 v1.2.7</span></div>
         <h1 data-zh="更新日志" data-en="Changelog">更新日志</h1>
     </header>
     <div class="notes-layout">
@@ -256,6 +260,26 @@ code { padding: 2px 5px; border: 1px solid #e5e7eb; border-radius: 4px; color: #
             <nav class="version-links" id="versionLinks" aria-label="版本记录"></nav>
         </aside>
         <section class="release-list" id="rawNotes" aria-label="Release notes">
+<h3>Version 1.2.7</h3>
+<h4>Added</h4>
+<ul>
+    <li>代码扫描新增业务异常规范：业务模块须使用 <code>BusinessException</code>；系统异常使用 <code>SystemException</code>。</li>
+</ul>
+
+<h4>Changed</h4>
+<ul>
+    <li>项目初始化成功提示改为展示实际完成的修改项数量，避免将包、类、目录和内容修改统一描述为文件数量。</li>
+</ul>
+
+<h4>Fixed</h4>
+<ul>
+    <li>修复一键二开时部分 URL 未替换、注释缺失问题。</li>
+    <li>修复代码生成器写入 <code>ImsMenuDml.java</code> 后未执行 IDEA 格式化，导致菜单构造代码使用固定模板缩进、未遵循当前项目代码风格的问题。</li>
+    <li>修复 IDEA 仅打开 Server、Client 位于工程外部时，一键初始化因 Rename 重构无法处理外部类而失败的问题；外部 Client 改为安全完成包目录、类名、文件名和引用替换。</li>
+    <li>修复插件已保存 Project SDK 17 时，Apply 错误跳过 IDEA 项目配置，导致 Project SDK 显示 <code>NO SDK</code>、Project Language Level 和 Module Language Level 不一致的问题。</li>
+</ul>
+
+<hr/>
 <h3>Version 1.2.6</h3>
 <h4>Added</h4>
 <ul>
@@ -438,6 +462,14 @@ code { padding: 2px 5px; border: 1px solid #e5e7eb; border-radius: 4px; color: #
         'Fixed': 'Fixed'
     };
     const releaseTranslations = {
+        '1.2.7': [
+            'The code scanner now enforces business exception conventions: business modules must use <code>BusinessException</code>, while system failures use <code>SystemException</code>.',
+            'Project initialization success notifications now report the actual number of completed modification items instead of grouping package, class, directory, and content changes as files.',
+            'Fixes missing URL replacements and comments during one-click secondary development.',
+            'Fixes the code generator not running IDEA formatting after writing <code>ImsMenuDml.java</code>, which could leave menu construction code with fixed template indentation instead of the project code style.',
+            'Fixes one-click initialization failures when only Server is open in IDEA and the Client is outside the project; external Client files now use safe package, class, file-name, and reference replacement.',
+            'Fixes Apply skipping IDEA project configuration when Project SDK 17 was already saved, which could show <code>NO SDK</code> and leave project and module language levels inconsistent.'
+        ],
         '1.2.6': [
             'Project settings now include an optional PAD (tablet) module. You can configure its project path and application port, and view platform and project version labels. Leaving PAD blank does not affect configuration, initialization, upgrades, or builds.',
             'One-Click Template Initialization now supports PAD: it renames the demo view directory to the project code, runs <code>npm install</code>, and replaces remaining demo placeholders.',
