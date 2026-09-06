@@ -5,7 +5,7 @@ const I18N_DICT={
 '插件手册 - IMS V6 Code Assistant':'Plugin Manual - IMS V6 Code Assistant',
 '一体化智能开发助手，覆盖项目初始化、版本升级、构建打包、代码扫描、代码生成、开发手册知识库问答等全流程功能':'An all-in-one intelligent development assistant covering project initialization, version upgrades, build packaging, code scanning, code generation, and knowledge base Q&A.',
 '查看功能介绍 ↓':'Explore Features ↓',
- '可视化配置':'Visual Config','平台版本升级':'Platform Upgrade','项目构建打包':'Build & Package','代码扫描':'Code Scanner','代码生成器':'Code Generator','开发辅助工具':'Development Utilities','AI 开发助手':'AI Development Assistant','开发手册问答':'Manual Q&A','AI 会话':'AI Chat','一键二开':'One-Click Customization','源码差异预览':'Source Diff Preview',
+ '可视化配置':'Visual Config','平台版本升级':'Platform Upgrade','项目构建打包':'Build & Package','代码扫描':'Code Scanner','代码生成器':'Code Generator','开发辅助工具':'Development Utilities','AI 开发助手':'AI Development Assistant','AI 会话':'AI Chat','二开平台功能':'Platform Customization','源码差异预览':'Source Diff Preview',
 '核心功能':'Core Features',
 '从项目初始化到代码生成，覆盖 IMS V6 开发全流程':'From project initialization to code generation, covering the entire IMS V6 development lifecycle.',
 '可视化配置页面，集中管理项目编码、多端路径、数据库连接与 AI 模型参数':'Visual configuration panel for managing project code, multi-end paths, database connections, and AI model parameters.',
@@ -25,7 +25,7 @@ const I18N_DICT={
 '打开代码生成器':'Open Code Generator','粘贴表结构 TSV':'Paste Table Structure TSV','核对索引与操作':'Verify Indexes & Operations','点「确定」触发后台生成':'Click "OK" to Trigger Background Generation','预览窗微调':'Fine-Tune in Preview','确认写盘':'Confirm Write to Disk',
 '打开 Java 常量文件':'Open Java Constant File','选择同步方式':'Choose Sync Method','确认同步':'Confirm Sync','打开图标库':'Open Icon Library','搜索图标':'Search Icons','一键复制代码':'One-Click Copy Code',
 '选择前端模块':'Select Frontend Module','信任 VS Code 工作区':'Trust VS Code Workspace','等待自动任务启动':'Wait for Auto Task Launch','未自动启动时手动运行':'Manual Launch if Auto Task Fails','查看启动结果':'View Launch Result','配置数据库连接':'Configure Database Connection','切换数据库':'Switch Database',
- '配置 AI 模型':'Configure AI Model','配置知识库目录':'Configure Knowledge Base Directory','配置本地知识库目录':'Configure Local Knowledge Directory','打开问答窗口':'Open Q&A Window','开始提问':'Start Asking Questions','打开 AI 会话':'Open AI Chat','添加代码上下文':'Add Code Context','使用代码操作':'Use Code Actions','管理对话':'Manage Conversations',
+ '配置 AI 模型':'Configure AI Model','配置知识库目录':'Configure Knowledge Base Directory','配置本地知识库目录':'Configure Local Knowledge Directory','打开 AI 会话':'Open AI Chat','开始提问':'Start Asking Questions','添加代码上下文':'Add Code Context','使用代码操作':'Use Code Actions','管理对话':'Manage Conversations',
  '配置平台源码库':'Configure Platform Source Library','打开二开菜单列表':'Open Customization Menu List','检索平台功能':'Search Platform Features','预览并选择源码':'Preview and Select Source','确认菜单处理':'Verify Menu Conversion','执行导入':'Run Import',
  '进入导入预览':'Open Import Preview','识别变更类型':'Identify Change Types','查看原生差异':'View Native Diff','处理手动调整项':'Handle Manual Changes','选择并应用':'Select and Apply',
 '语言：':'Language: ','切换插件显示语言（中文 / English / 跟随IDE）':'Switch plugin display language (Chinese / English / Follow IDE)',
@@ -97,10 +97,18 @@ const I18N_DICT={
 '在配置面板「数据库配置」页签中添加连接（PostgreSQL / Oracle / DM 等），填写主机、端口、库名、用户名、密码':'Add connections on the Database Configuration tab (PostgreSQL/Oracle/DM, etc.), filling in host, port, database name, username, and password.',
 '右键 → IMS V6 Code Assistant → Switch Database ▶，展开子菜单查看所有已配置连接。当前激活连接以 🟢 绿色圆点标识，选中即切换并写入 server/application.properties':'Right-click → IMS V6 Code Assistant → Switch Database ▶, expand the submenu to view all configured connections. The active connection is marked with a 🟢 green dot; selecting another switches and writes to server/application.properties.',
 '在配置面板的「AI 模型配置」区域设置 Provider、Model、API Key 和 Endpoint。支持 OpenAI、Claude、DeepSeek 和自定义兼容 API':'Set Provider, Model, API Key, and Endpoint in the AI Model Configuration area. Supports OpenAI, Claude, DeepSeek, and custom compatible APIs.',
+'打开 <code>File → Settings → IMS V6 Code Assistant</code>，在 AI 配置中填写 Provider、Model、API Key 和 Endpoint。支持 OpenAI、Claude、DeepSeek 及兼容 API。':'Open <code>File → Settings → IMS V6 Code Assistant</code>, then fill in the Provider, Model, API Key, and Endpoint in AI settings. OpenAI, Claude, DeepSeek, and compatible APIs are supported.',
+'打开 <code>File → Settings → IMS V6 Code Assistant</code>，在「API 配置」中新增配置并填写名称、协议、Provider、API 地址、API Key、模型名称和超时时间。保存后可点击「测试连接」确认配置可用。':'Open <code>File → Settings → IMS V6 Code Assistant</code>, add a configuration under API Configuration, and fill in its name, protocol, provider, API endpoint, API key, model, and timeout. Save it and click Test Connection to verify it.',
 '在「知识库文档目录」中设置文档路径。支持 Markdown、Java、JS、SQL、XML 等多种格式':'Set the document path in Knowledge Base Directory. Supports Markdown, Java, JS, SQL, XML, and more.',
+'如需基于开发文档问答，在设置中指定本地知识库目录。支持 Markdown、Java、JS、SQL、XML 等格式；目录为空时仍可进行普通 AI 对话。':'To ask questions using development documents, set a local knowledge-base directory in settings. Markdown, Java, JS, SQL, XML, and other formats are supported; regular AI chat still works without a directory.',
+'AI 会话默认支持当前项目上下文和内置 V6 开发手册检索。需要补充团队文档时，在「知识库文档目录」中配置本地目录，支持 Markdown、Java、JS、SQL、XML 等格式。':'AI Chat supports the current project context and the bundled V6 development manual by default. Add a local directory under Knowledge Base Directory when team documents are needed.',
 '右键 → IMS V6 Code Assistant → AI知识库(beta)，或点击右侧边栏的 V6 Knowledge QA':'Right-click → IMS V6 Code Assistant → AI Knowledge Base (beta), or click V6 Knowledge QA in the right sidebar.',
+'在编辑器中右键 → <code>IMS V6 Code Assistant → 开发手册AI问答 → 打开对话</code>，或点击 IDEA 右侧的 <code>V6 Knowledge QA</code> 工具窗口。':'In the editor, right-click → <code>IMS V6 Code Assistant → Manual AI Q&A → Open Chat</code>, or click the <code>V6 Knowledge QA</code> tool window on the right side of IDEA.',
 '在输入框中输入问题，按 Enter 发送。Enter 发送，Shift+Enter 换行。AI 会基于知识库文档进行回答':'Type your question in the input box and press Enter to send. Enter to send, Shift+Enter for newline. AI answers based on the knowledge base documents.',
+'直接输入问题可检索手册和项目；选中代码后使用「添加到对话」，会话顶部会显示文件名与行范围。问题尽量写清目标、约束和期望输出。':'Enter a question to search the manual and project. Select code and use Add to Chat to attach it; the chat shows the file name and line range. State the goal, constraints, and expected output clearly.',
+'选中代码后可使用「解释选中代码」「审查选中代码」「AI 辅助编码」「修复选中代码」「生成单元测试」；修复和编辑会先生成替换方案，再通过 IDEA 差异窗口确认。':'With code selected, use Explain Selection, Review Selection, AI-assisted Coding, Fix Selection, or Generate Unit Tests. Fix and edit actions generate a replacement proposal first, which you confirm in IDEA Diff.',
 '使用工具栏按钮清空对话历史或停止生成。AI 回复语言会跟随插件的语言设置自动切换':'Use toolbar buttons to clear conversation history or stop generation. AI reply language auto-follows the plugin language setting.',
+'使用工具栏新建会话、停止生成、清空历史或复制代码。Enter 发送，Shift+Enter 换行；回答语言跟随插件语言设置，引用来源可展开查看。':'Use the toolbar to start a new chat, stop generation, clear history, or copy code. Enter sends and Shift+Enter inserts a line break. Replies follow the plugin language, and reference sources can be expanded.',
 '是否支持在同一 IDEA 窗口中打开多个项目？':'Can multiple projects be opened in the same IDEA window?',
 '暂不支持在同一 IDEA 窗口中同时打开或附加多个项目，否则不同项目的插件配置可能互相覆盖。建议每个项目使用独立的 IDEA 窗口打开，确保配置相互隔离。':'Opening multiple projects in the same IDEA window is not supported, as plugin configurations from different projects may overwrite each other. We recommend opening each project in its own IDEA window for isolated configurations.',
 '插件支持哪些 IntelliJ IDEA 版本？':'Which IntelliJ IDEA versions are supported?',
@@ -127,12 +135,12 @@ const I18N_DICT={
 '复制文档表结构，生成骨架代码，支持预览窗微调后直接写入文件，支持转义值常量命名':'Copy table structure from documentation to generate skeleton code. Supports preview fine-tuning before writing to file. Supports escaped constant naming.',
 'Java 常量一键同步至前端 JS（支持全量/增量/自定义字段），内置图标库支持中文关键词搜索，点击图标自动复制 pg-icon 代码到剪贴板。':'One-click sync Java constants to frontend JS (full/incremental/custom fields). Built-in icon library with Chinese keyword search. Click icon to auto-copy pg-icon code to clipboard.',
  '集中面板':'Centralized Panel','多端管理':'Multi-End Mgmt','自动配置':'Auto Config','自动备份':'Auto Backup','回滚保护':'Rollback Protection','分类升级':'Categorized Upgrade','自动打包':'Auto Package','统一输出':'Unified Output','规范检查':'Standards Check','实时检测':'Real-Time Detection','快捷修复':'Quick Fix','复刻平台':'Platform Replica','自动识别':'Auto Recognition','一键写入':'One-Click Write','中文搜索':'Chinese Search','一键复制':'One-Click Copy',
- '从项目工程化到 AI 会话与一键二开，覆盖 IMS V6 开发核心流程':'From project engineering to AI chat and one-click customization, covering the core IMS V6 development workflow.',
+ '从项目工程化到 AI 会话与二开平台功能，覆盖 IMS V6 开发核心流程':'From project engineering to AI chat and platform customization, covering the core IMS V6 development workflow.',
  '在 IDEA 内发起流式会话，添加选中代码作为上下文，支持解释、审查、修复与代码生成。':'Start streaming chats inside IDEA, attach selected code as context, and explain, review, fix, or generate code.',
  '按菜单名称或编码检索平台功能，预览相关源码并选择导入，自动完成项目化转换。':'Find platform features by menu name or code, preview related source files, and selectively import the converted result.',
  '导入前逐文件确认新增与修改内容，已有文件可进入 IDEA 原生差异窗口核对后再应用。':'Review new and modified content file by file before import, using IDEA native diff for existing files before applying changes.',
  '如需基于开发文档问答，可在「知识库文档目录」中设置本地文档路径。支持 Markdown、Java、JS、SQL、XML 等多种格式':'To answer questions from development documents, set a local path under Knowledge Base Directory. Markdown, Java, JS, SQL, XML, and other formats are supported.',
- '在编辑器中右键 → IMS V6 Code Assistant → 开发手册AI问答 → 打开对话，也可以从 IDEA 侧边栏进入会话窗口':'In the editor, right-click → IMS V6 Code Assistant → Manual AI Q&A → Open Chat, or open the chat from the IDEA sidebar.',
+ '在编辑器中右键 → IMS V6 Code Assistant → AI 会话 → 打开对话，也可以从 IDEA 侧边栏进入会话窗口':'In the editor, right-click → IMS V6 Code Assistant → AI Chat → Open Chat, or open the chat from the IDEA sidebar.',
  '在编辑器中选择代码，通过右键菜单添加到对话；会话顶部会显示文件名和代码行范围，可在发送前移除不需要的上下文':'Select code in the editor and add it to the chat from the context menu. The chat shows the file and line range, and unwanted context can be removed before sending.',
  '选中代码后可直接执行解释、审查或修复；也可以在会话中切换「智能问答 / 代码生成」模式，再输入具体需求':'After selecting code, run Explain, Review, or Fix directly, or switch between Ask and Code Generation modes in the chat before entering a request.',
  '使用工具栏新建会话、停止生成或清空历史。Enter 发送，Shift+Enter 换行，回复语言跟随插件语言设置':'Use the toolbar to start a new chat, stop generation, or clear history. Enter sends, Shift+Enter inserts a line break, and replies follow the plugin language.',
@@ -147,8 +155,8 @@ const I18N_DICT={
  '目标项目中已存在的文件可打开 IDEA 原生差异窗口，对照当前内容与待导入结果':'For files already in the target project, open IDEA native diff to compare current content with the pending import.',
  '文件名后的「!」表示菜单源码未能自动转换。请直接修改预览代码，确认原始菜单初始化逻辑已完成项目化调整':'An exclamation mark after a file name means menu source conversion failed. Edit the preview and make sure the original menu initialization has been adapted to the project.',
  '取消不需要的文件，只对已核对的变更执行导入；关闭或取消预览不会修改项目文件':'Deselect unwanted files and import only reviewed changes. Closing or canceling the preview does not modify project files.'
- ,'连接平台源码、项目上下文与开发规范，在 IDEA 内完成 AI 会话、一键二开、代码生成和质量检查。':'Connect platform source, project context, and development standards to handle AI chat, one-click customization, code generation, and quality checks inside IDEA.'
- ,'查看核心能力':'Explore Capabilities','上下文会话':'Context Chat','变更确认':'Change Review','规范检查':'Inspections','一键配置':'One-Click Setup','工程初始化与集中设置':'Project Init & Central Setup','版本升级':'Platform Upgrade','自动备份与安全回滚':'Backup & Safe Rollback','构建打包':'Build & Package','多端构建与统一输出':'Multi-End Build & Output','一键二开':'One-Click Customization','平台源码检索与快速导入':'Source Search & Quick Import','差异预览':'Diff Preview','导入前逐文件确认变更':'Review Files Before Import','代码扫描':'Code Scanner','规范检查与快捷修复':'Inspections & Quick Fixes','代码生成':'Code Generation','表结构生成代码骨架':'Table-to-Code Skeletons','开发问答':'Developer Q&A','本地手册智能检索':'Local Manual Search','持续更新':'Continuous Updates','功能迭代与问题修复':'Feature Updates & Bug Fixes'
+ ,'连接平台源码、项目上下文与开发规范，在 IDEA 内完成 AI 会话、二开平台功能、代码生成和质量检查。':'Connect platform source, project context, and development standards to handle AI chat, platform customization, code generation, and quality checks inside IDEA.'
+ ,'查看核心能力':'Explore Capabilities','上下文会话':'Context Chat','变更确认':'Change Review','规范检查':'Inspections','一键配置':'One-Click Setup','工程初始化与集中设置':'Project Init & Central Setup','版本升级':'Platform Upgrade','自动备份与安全回滚':'Backup & Safe Rollback','构建打包':'Build & Package','多端构建与统一输出':'Multi-End Build & Output','二开平台功能':'Platform Customization','平台源码检索与快速导入':'Source Search & Quick Import','差异预览':'Diff Preview','导入前逐文件确认变更':'Review Files Before Import','代码扫描':'Code Scanner','规范检查与快捷修复':'Inspections & Quick Fixes','代码生成':'Code Generation','表结构生成代码骨架':'Table-to-Code Skeletons','开发问答':'Developer Q&A','本地手册智能检索':'Local Manual Search','持续更新':'Continuous Updates','功能迭代与问题修复':'Feature Updates & Bug Fixes'
  ,'产品实演':'Product Tour','能力矩阵':'Capability Matrix'
  ,'从项目配置到代码生成，完整查看插件在 IDEA 内的实际工作流':'See the complete in-IDEA workflow, from project setup to code generation.'
 };
@@ -341,12 +349,14 @@ document.querySelectorAll('.glass-card[data-manual]').forEach(function(card) {
     card.tabIndex = 0;
     card.setAttribute('role', 'link');
     card.addEventListener('click', function() {
-        window.location.href = 'manual.html#section-' + card.dataset.manual;
+        var targetSection = card.dataset.manual === 'knowledge-qa' ? 'ai' : card.dataset.manual;
+        window.location.href = 'manual.html#section-' + targetSection;
     });
     card.addEventListener('keydown', function(event) {
         if (event.key !== 'Enter' && event.key !== ' ') return;
         event.preventDefault();
-        window.location.href = 'manual.html#section-' + card.dataset.manual;
+        var targetSection = card.dataset.manual === 'knowledge-qa' ? 'ai' : card.dataset.manual;
+        window.location.href = 'manual.html#section-' + targetSection;
     });
 });
 

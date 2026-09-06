@@ -21,7 +21,7 @@ var _hmt = _hmt || [];
                     <div class="shared-nav-inner">
                         <div class="shared-nav-leading">
                             <a class="shared-brand" href="index.html" aria-label="IMS V6 Code Assistant">
-                                <img class="shared-brand-logo" src="v6-logo.svg" alt="" aria-hidden="true">
+                                <img class="shared-brand-logo" src="assets/plugin-icon.svg" alt="IMS V6 Code Assistant 插件图标">
                                 <span class="shared-brand-name">IMS V6 Code Assistant</span>
                             </a>
                             <div class="shared-nav-links" role="list">
