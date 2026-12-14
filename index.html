@@ -6,11 +6,11 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23D55C28'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='bold' font-size='18' fill='%23FDEFD8'%3EV6%3C/text%3E%3C/svg%3E">
 <link rel="icon" type="image/svg+xml" href="assets/plugin-icon.svg">
 	<title>IMS V6 Code Assistant</title>
-<meta name="description" content="面向 Pangus IMS V6 项目的 IntelliJ IDEA 插件，内置多项自动化能力，减少重复操作、提升开发效率">
+<meta name="description" content="在 IntelliJ IDEA 中配置项目、生成代码、查询 V6 手册，按模块打包。">
 <link rel="canonical" href="https://custom-sh.github.io/v6-code-assistant-manual/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="IMS V6 Code Assistant">
-<meta property="og:description" content="面向 Pangus IMS V6 项目的 IntelliJ IDEA 插件，内置多项自动化能力，减少重复操作、提升开发效率">
+<meta property="og:description" content="在 IntelliJ IDEA 中配置项目、生成代码、查询 V6 手册，按模块打包。">
 <meta property="og:url" content="https://custom-sh.github.io/v6-code-assistant-manual/">
 <meta property="og:image" content="https://custom-sh.github.io/v6-code-assistant-manual/share-preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -20,7 +20,7 @@
 <link rel="image_src" href="https://custom-sh.github.io/v6-code-assistant-manual/share-preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="IMS V6 Code Assistant">
-<meta name="twitter:description" content="面向 Pangus IMS V6 项目的 IntelliJ IDEA 插件，内置多项自动化能力，减少重复操作、提升开发效率">
+<meta name="twitter:description" content="在 IntelliJ IDEA 中配置项目、生成代码、查询 V6 手册，按模块打包。">
 <meta name="twitter:image" content="https://custom-sh.github.io/v6-code-assistant-manual/share-preview.jpg">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="shared-nav.css">
@@ -32,22 +32,15 @@
 <main class="shared-nav-offset"><div class="max-w-7xl mx-auto px-6">
 
 <section class="home-hero text-center" aria-labelledby="home-title">
-    <div class="hero-badge mb-6">
-        <svg class="hero-badge-icon" width="64px" height="64px" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-
-<g id="SVGRepo_bgCarrier" stroke-width="0"/>
-
-<g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
-
-<g id="SVGRepo_iconCarrier"> <g clip-path="url(#clip0_87_8173)"> <path d="M8.09095 24.9598L0.365234 18.8341L4.20523 11.7026L15.2224 15.9998L8.09095 24.9598Z" fill="url(#paint0_linear_87_8173)"/> <path d="M32.0003 8.54864L31.406 27.0629L19.1088 32.0001L11.7031 27.2458L22.5374 16.0001L17.7831 5.62293L22.0346 0.50293L32.0003 8.54864Z" fill="url(#paint1_linear_87_8173)"/> <path d="M32.0003 8.54864L22.2632 20.0686L17.7832 5.62293L22.0346 0.50293L32.0003 8.54864Z" fill="url(#paint2_linear_87_8173)"/> <path d="M15.4057 26.56L2.56 31.2229L4.61714 24L7.31429 15.1314L0 12.6629L4.61714 0L14.6743 1.23429L24.5486 12.5257L15.4057 26.56Z" fill="url(#paint3_linear_87_8173)"/> <path d="M6.2627 6.17139H26.0113V25.92H6.2627V6.17139Z" fill="#000000"/> <path d="M8.0918 22.2173H15.4975V23.4516H8.0918V22.2173Z" fill="white"/> <path d="M13.4395 10.24V8.73145H9.3252V10.24H10.5138V15.4057H9.3252V16.9143H13.4395V15.4057H12.2966V10.24H13.4395Z" fill="white"/> <path d="M17.3712 17.0514C16.7312 17.0514 16.1826 16.9143 15.7712 16.6857C15.3597 16.4572 14.994 16.1372 14.7197 15.8172L15.8626 14.5372C16.0912 14.8114 16.3197 14.9943 16.5483 15.1314C16.7769 15.2686 17.0512 15.36 17.3254 15.36C17.6454 15.36 17.9197 15.2686 18.1483 15.04C18.3312 14.8114 18.4226 14.4914 18.4226 13.9886V8.73145H20.2512V14.08C20.2512 14.5829 20.2054 14.9943 20.0683 15.36C19.9312 15.7257 19.7483 16 19.474 16.2743C19.2454 16.5029 18.9254 16.7314 18.5597 16.8229C18.194 16.96 17.8283 17.0514 17.3712 17.0514Z" fill="white"/> </g> <defs> <linearGradient id="paint0_linear_87_8173" x1="0.360663" y1="18.3262" x2="15.2301" y2="18.3262" gradientUnits="userSpaceOnUse"> <stop offset="0.258" stop-color="#F97A12"/> <stop offset="0.459" stop-color="#B07B58"/> <stop offset="0.724" stop-color="#577BAE"/> <stop offset="0.91" stop-color="#1E7CE5"/> <stop offset="1" stop-color="#087CFA"/> </linearGradient> <linearGradient id="paint1_linear_87_8173" x1="11.7795" y1="11.3738" x2="36.3084" y2="24.9464" gradientUnits="userSpaceOnUse"> <stop stop-color="#F97A12"/> <stop offset="0.072" stop-color="#CB7A3E"/> <stop offset="0.154" stop-color="#9E7B6A"/> <stop offset="0.242" stop-color="#757B91"/> <stop offset="0.334" stop-color="#537BB1"/> <stop offset="0.432" stop-color="#387CCC"/> <stop offset="0.538" stop-color="#237CE0"/> <stop offset="0.655" stop-color="#147CEF"/> <stop offset="0.792" stop-color="#0B7CF7"/> <stop offset="1" stop-color="#087CFA"/> </linearGradient> <linearGradient id="paint2_linear_87_8173" x1="28.9046" y1="19.6184" x2="22.0758" y2="-0.785756" gradientUnits="userSpaceOnUse"> <stop stop-color="#FE315D"/> <stop offset="0.078" stop-color="#CB417E"/> <stop offset="0.16" stop-color="#9E4E9B"/> <stop offset="0.247" stop-color="#755BB4"/> <stop offset="0.339" stop-color="#5365CA"/> <stop offset="0.436" stop-color="#386DDB"/> <stop offset="0.541" stop-color="#2374E9"/> <stop offset="0.658" stop-color="#1478F3"/> <stop offset="0.794" stop-color="#0B7BF8"/> <stop offset="1" stop-color="#087CFA"/> </linearGradient> <linearGradient id="paint3_linear_87_8173" x1="4.90057" y1="7.53051" x2="25.3824" y2="41.408" gradientUnits="userSpaceOnUse"> <stop stop-color="#FE315D"/> <stop offset="0.04" stop-color="#F63462"/> <stop offset="0.104" stop-color="#DF3A71"/> <stop offset="0.167" stop-color="#C24383"/> <stop offset="0.291" stop-color="#AD4A91"/> <stop offset="0.55" stop-color="#755BB4"/> <stop offset="0.917" stop-color="#1D76ED"/> <stop offset="1" stop-color="#087CFA"/> </linearGradient> <clipPath id="clip0_87_8173"> <rect width="32" height="32" fill="white"/> </clipPath> </defs> </g>
-
-</svg><span class="hero-badge-text">IntelliJ IDEA Plugin · Pangus IMS V6</span>
-    </div>
-    <h1 id="home-title" class="hero-title mb-4"><span class="text-gradient">IMS V6 Code Assistant</span></h1>
-    <p class="hero-desc mx-auto mb-8">面向 Pangus IMS V6 项目的 IntelliJ IDEA 插件，内置多项自动化能力，减少重复操作、提升开发效率</p>
+    <a class="hero-badge mb-6 release-badge" href="change-notes.html#release-1-3-0">
+            <img src="assets/plugin-icon.svg" alt="" width="20" height="20">
+            <span>IntelliJ IDEA · 1.3.0</span><span data-en="Release notes">更新日志</span><span aria-hidden="true">›</span>
+        </a>
+        <h1 id="home-title" class="hero-title mb-4"><span class="text-gradient">IMS V6 Code Assistant</span></h1>
+    <p class="hero-desc mx-auto mb-8" data-en="Configure IMS V6 projects, generate code, search the developer manual and package individual modules in IntelliJ IDEA.">在 IntelliJ IDEA 中配置项目、生成代码、查询 V6 手册，按模块打包。</p>
     <div class="hero-actions flex flex-wrap justify-center gap-3 mb-10">
-        <a href="manual.html" class="btn-hero-primary"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h12"/><path d="M18 15l3 3-3 3"/></svg><span>使用说明</span></a>
-        <a href="#features" class="btn-hero-secondary"><span>查看核心能力</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6"/></svg></a>
+        <a href="manual.html#section-install" class="btn-hero-primary"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h12"/><path d="M18 15l3 3-3 3"/></svg><span>使用说明</span></a>
+        <a href="#highlights" class="btn-hero-secondary"><span data-en="Explore 1.3.0">看看 1.3.0</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6"/></svg></a>
     </div>
     <div class="hero-achievements flex justify-center gap-3 max-w-3xl mx-auto flex-wrap" aria-hidden="true">
         <div class="achievement-item"><div class="achievement-icon achievement-blue animate-float" style="animation-delay:0.0s"><svg class="icon-inline" height="13px" width="13px" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 511.986 511.986" xml:space="preserve" fill="#000000">
@@ -71,7 +64,7 @@
     </div>
     <div class="hero-signals-viewport">
         <div class="hero-signals-track">
-            <ul class="hero-signals" aria-label="核心能力">
+            <ul class="hero-signals" aria-label="核心能力" data-en-label="Core features">
                 <li>
                     <a class="hero-signal-item" href="manual.html#section-settings">
                         <span class="hero-signal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></svg></span>
@@ -87,7 +80,7 @@
                 <li>
                     <a class="hero-signal-item" href="manual.html#section-build">
                         <span class="hero-signal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21 8-9 5-9-5 9-5 9 5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span>
-                        <span class="hero-signal-copy"><strong>构建打包</strong><small>多端构建与统一输出</small></span>
+                        <span class="hero-signal-copy"><strong>构建打包</strong><small><span data-en="Saved per project">按项目记住选择</span></small></span>
                     </a>
                 </li>
                 <li>
@@ -117,7 +110,7 @@
                 <li>
                     <a class="hero-signal-item" href="manual.html#section-ai">
                         <span class="hero-signal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M9.5 9a2.5 2.5 0 0 1 4.7 1.2c0 1.8-2.2 2-2.2 3.3M12 16.5h.01"/></svg></span>
-                        <span class="hero-signal-copy"><strong>AI 会话</strong><small>本地手册智能检索</small></span>
+                        <span class="hero-signal-copy"><strong>AI 会话</strong><small><span data-en="Code and manual context">引用代码与手册</span></small></span>
                     </a>
                 </li>
                 <li>
@@ -131,15 +124,39 @@
     </div>
 </section>
 
-<section class="video-showcase" aria-labelledby="video-title">
+<section class="release-tour" id="highlights" aria-labelledby="tour-title">
+        <div class="tour-top">
+            <h2 id="tour-title"><span data-en="New in 1.3.0">1.3.0 新功能</span></h2>
+            <div class="tour-tabs" role="tablist" aria-label="功能预览" data-en-label="Feature preview">
+                <button type="button" role="tab" id="tour-tab-build" aria-selected="true" aria-controls="tour-build" tabindex="0" data-en="Build">构建</button>
+                <button type="button" role="tab" id="tour-tab-project" aria-selected="false" aria-controls="tour-project" tabindex="-1" data-en="Project">项目配置</button>
+                <button type="button" role="tab" id="tour-tab-ai" aria-selected="false" aria-controls="tour-ai" tabindex="-1" data-en="AI">AI 助手</button>
+            </div>
+        </div>
+        <div class="tour-view" id="tour-build" role="tabpanel" aria-labelledby="tour-tab-build">
+            <div class="tour-copy"><h3 data-en="Rebuild without changing versions">重复打包，保留当前版本</h3><p data-en="Confirm once to save the output folder and selected modules for this project. Select only integrate-server for a complete deployment archive.">确认一次，项目就会记住输出目录和勾选的模块。只选 integrate-server 即可导出完整部署包。</p><a class="guide-link" href="manual.html#section-build"><span data-en="Build guide">查看打包步骤</span> <span aria-hidden="true">→</span></a></div>
+            <div class="screenshot-wrapper shot-build"><img src="screenshots/v130-build-zh.png" data-en-src="screenshots/v130-build-en.png" width="1208" height="952" loading="lazy" alt="构建项目对话框" data-en-alt="Build Project dialog" ></div>
+        </div>
+        <div class="tour-view" id="tour-project" role="tabpanel" aria-labelledby="tour-tab-project" hidden>
+            <div class="tour-copy"><h3 data-en="Keep actions in reach">缩小窗口，操作仍在手边</h3><p data-en="Paths, ports and versions have their own space. Scroll through the settings while upgrade, build and initialization actions stay within reach.">路径、端口、版本分开展示。滚动核对配置时，底部依然能找到升级、构建和初始化入口。</p><a class="guide-link" href="manual.html#section-settings"><span data-en="Set up a project">配置项目</span> <span aria-hidden="true">→</span></a></div>
+            <div class="screenshot-wrapper shot-project"><img src="screenshots/v130-project-zh.png" data-en-src="screenshots/v130-project-en.png" width="1920" height="1156" loading="lazy" alt="项目配置页面" data-en-alt="Project settings" ></div>
+        </div>
+        <div class="tour-view" id="tour-ai" role="tabpanel" aria-labelledby="tour-tab-ai" hidden>
+            <div class="tour-copy"><h3 data-en="Follow the evidence behind an answer">从选区开始，查看检索依据</h3><p data-en="Connect your model, then attach a selection or reference code with @. Expand the activity log and follow a source back to your project.">配置模型后，输入 @ 引用代码，或附加当前选区。展开执行记录查看检索步骤，从参考来源跳回项目文件。</p><a class="guide-link" href="manual.html#section-ai"><span data-en="Set up AI chat">设置模型并提问</span> <span aria-hidden="true">→</span></a></div>
+            <div class="screenshot-wrapper shot-ai"><img src="screenshots/v130-ai-zh.png" data-en-src="screenshots/v130-ai-en.png" width="1792" height="1136" loading="lazy" alt="AI 自定义模型配置页面" data-en-alt="Custom model settings" ></div>
+        </div>
+        <div class="tour-foot"><a class="guide-link" href="#features"><span data-en="All features">浏览全部功能</span> <span aria-hidden="true">→</span></a><a class="guide-link" href="change-notes.html#release-1-3-0"><span data-en="Full release notes">完整更新日志</span> <span aria-hidden="true">→</span></a></div>
+    </section>
+
+    <section class="video-showcase" aria-labelledby="video-title">
     <div class="video-showcase-inner">
         <div class="text-center">
             <p class="section-kicker">产品实演</p>
             <h2 id="video-title" class="video-title">快速上手视频</h2>
-            <p class="video-desc">从项目配置到代码生成，完整查看插件在 IDEA 内的实际工作流</p>
+            <p class="video-desc" data-en="Follow the workflow from project setup to code generation. This video shows an earlier version. See the 1.3.0 guide for builds and AI chat.">跟随演示从配置项目到生成代码。视频使用早期版本，新版构建和 AI 操作请看 1.3.0 使用说明。</p>
         </div>
         <div class="video-frame">
-            <video controls playsinline preload="auto" aria-label="IMS V6 Code Assistant 快速上手视频">
+            <video controls playsinline preload="metadata" aria-label="IMS V6 Code Assistant 快速上手视频" data-en-label="IMS V6 Code Assistant video walkthrough">
                 <source src="videos/ims-v6-code-assistant-demo.mp4" type="video/mp4">
                 您的浏览器不支持视频播放。
             </video>
@@ -149,7 +166,7 @@
 
 <section id="features" class="py-12 scroll-mt-16">
     <h2 class="text-2xl font-bold mb-3 text-center" style="color:#1f2937">核心功能</h2>
-    <p class="text-center mb-10 max-w-2xl mx-auto" style="color:#6b7280">项目初始化、版本升级、项目构建打包、代码扫描、代码生成器……</p>
+    <p class="text-center mb-10 max-w-2xl mx-auto" style="color:#6b7280"><span data-en="Choose a task to go directly to the instructions.">选择需要完成的操作，直接查看对应步骤。</span></p>
     <div class="home-feature-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="glass-card rounded-xl p-4 cursor-pointer group" data-manual="settings">
             <div class="flex items-center gap-2.5 mb-2.5">
@@ -160,14 +177,14 @@
 </svg></div>
                 <h3 class="font-semibold text-sm group-hover:text-blue-600 transition-colors" style="color:#1f2937">可视化配置</h3>
             </div>
-            <p class="text-xs mb-2.5 whitespace-pre-line" style="color:#6b7280">IDEA内置配置统一集中面板，省去繁琐步骤，一次配置全局生效，多端路径、端口管理，版本不一致自动告警，自动初始化IMS V6模板工程</p>
+            <p class="text-xs mb-2.5 whitespace-pre-line" style="color:#6b7280"><span data-en="Review paths, ports and versions and manage database connections. The main actions stay at the bottom in narrow windows.">核对各端路径、端口和版本，管理数据库连接。常用操作固定在底部，小窗口也能找到。</span></p>
             <div class="flex flex-wrap gap-1"><span class="pill-badge px-2 py-0.5 rounded-full text-2xs">集中面板</span><span class="pill-badge px-2 py-0.5 rounded-full text-2xs">多端管理</span><span class="pill-badge px-2 py-0.5 rounded-full text-2xs">自动配置</span></div>
         </div><div class="glass-card rounded-xl p-4 cursor-pointer group" data-manual="upgrade">
             <div class="flex items-center gap-2.5 mb-2.5">
                 <div class="feature-icon-wrap"><svg class="icon-inline" fill="#4CAF50" width="14px" height="14px" viewBox="0 0 32 32" id="icon" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"/><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/><g id="SVGRepo_iconCarrier"><defs><style>.cls-1{fill:none;}</style></defs><title>upgrade</title><path d="M21,24H11a2,2,0,0,0-2,2v2a2,2,0,0,0,2,2H21a2,2,0,0,0,2-2V26A2,2,0,0,0,21,24Zm0,4H11V26H21Z"/><path d="M28.707,14.293l-12-12a.9994.9994,0,0,0-1.414,0l-12,12A1,1,0,0,0,4,16H9v4a2.0023,2.0023,0,0,0,2,2H21a2.0027,2.0027,0,0,0,2-2V16h5a1,1,0,0,0,.707-1.707ZM21,14v6H11V14H6.4141L16,4.4141,25.5859,14Z"/><rect id="_Transparent_Rectangle_" class="cls-1" width="32" height="32"/></g></svg></div>
                 <h3 class="font-semibold text-sm group-hover:text-blue-600 transition-colors" style="color:#1f2937">平台版本升级</h3>
             </div>
-            <p class="text-xs mb-2.5 whitespace-pre-line" style="color:#6b7280">自动识别分类升级类型，升级前自动备份，支持多端独立升级。底部进度条实时显示操作状态，事务化暂存/回滚保障安全。</p>
+            <p class="text-xs mb-2.5 whitespace-pre-line" style="color:#6b7280" data-en="Choose modules and review the versions and steps. Automatic backups let you roll back if an upgrade fails.">选择需要升级的模块，预览新旧版本和变更步骤。升级前自动备份，失败时可回滚。</p>
             <div class="flex flex-wrap gap-1"><span class="pill-badge px-2 py-0.5 rounded-full text-2xs">自动备份</span><span class="pill-badge px-2 py-0.5 rounded-full text-2xs">回滚保护</span><span class="pill-badge px-2 py-0.5 rounded-full text-2xs">分类升级</span></div>
         </div><div class="glass-card rounded-xl p-4 cursor-pointer group" data-manual="build">
             <div class="flex items-center gap-2.5 mb-2.5">
@@ -178,8 +195,8 @@
 </svg></div>
                 <h3 class="font-semibold text-sm group-hover:text-blue-600 transition-colors" style="color:#1f2937">项目构建打包</h3>
             </div>
-            <p class="text-xs mb-2.5 whitespace-pre-line" style="color:#6b7280">选择模块、统一版本号，独立窗口并行 make 构建，自动打包 zip 到输出目录，版本号自动读取 Server 端并默认 +1，强制统一写入多端。</p>
-            <div class="flex flex-wrap gap-1"><span class="pill-badge px-2 py-0.5 rounded-full text-2xs">自动打包</span><span class="pill-badge px-2 py-0.5 rounded-full text-2xs">统一输出</span><span class="pill-badge px-2 py-0.5 rounded-full text-2xs">版本统一</span></div>
+            <p class="text-xs mb-2.5 whitespace-pre-line" style="color:#6b7280"><span data-en="Remember output and module choices for each project. Keep current versions by default and package integrate-server independently on Windows, macOS or Linux.">按项目记住输出目录与模块。默认保留各端版本，支持单独打包 integrate-server 和跨平台构建。</span></p>
+            <div class="flex flex-wrap gap-1"><span class="pill-badge px-2 py-0.5 rounded-full text-2xs">自动打包</span><span class="pill-badge px-2 py-0.5 rounded-full text-2xs">统一输出</span><span class="pill-badge px-2 py-0.5 rounded-full text-2xs"><span data-en="Keep versions">保持版本</span></span></div>
         </div><div class="glass-card rounded-xl p-4 cursor-pointer group" data-manual="scan">
             <div class="flex items-center gap-2.5 mb-2.5">
                 <div class="feature-icon-wrap"><svg class="icon-inline" fill="rgb(234, 117, 39)" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="15px" height="15px" viewBox="0 0 101.623 101.623" xml:space="preserve">
@@ -231,7 +248,7 @@
                 <div class="feature-icon-wrap"><svg class="icon-inline" width="16px" height="16px" viewBox="0 -77.5 1179 1179" class="icon"  version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M597.215632 994.574713h403.714943s43.549425-8.945287 43.549425-114.64092 94.16092-577.677241-459.976092-577.677241-457.151264 541.425287-457.151264 541.425287-25.423448 160.77977 54.848735 157.013333 415.014253-6.12046 415.014253-6.120459z" fill="#FFFFFF" /><path d="M1071.786667 712.798161h72.503908v136.297931h-72.503908zM36.016552 712.798161h72.503908v136.297931H36.016552z" fill="#EA5D5C" /><path d="M305.68366 559.40926l556.254412-1.165018 0.398364 190.20464-556.254412 1.165018-0.398364-190.20464Z" fill="#4C66AF" /><path d="M1129.931034 680.312644h-59.556781c-3.295632-152.069885-67.56046-258.942529-172.079081-324.384368l115.347127-238.462529a47.08046 47.08046 0 1 0-42.372414-20.48l-114.640919 236.57931a625.934713 625.934713 0 0 0-269.30023-53.200919 625.228506 625.228506 0 0 0-270.006437 54.848736l-115.817931-235.402299a47.08046 47.08046 0 1 0-42.372414 20.715402l117.701149 238.462529c-103.812414 65.441839-167.135632 173.02069-169.960459 324.61977H47.786667a47.08046 47.08046 0 0 0-47.08046 47.08046v117.701149a47.08046 47.08046 0 0 0 47.08046 47.08046h58.615172v57.908965a70.62069 70.62069 0 0 0 70.62069 70.62069l823.908046-1.647816a70.62069 70.62069 0 0 0 70.620689-70.62069v-57.908965h59.085977a47.08046 47.08046 0 0 0 47.08046-47.08046v-117.701149A47.08046 47.08046 0 0 0 1129.931034 680.312644zM94.16092 847.212874H47.08046v-117.70115h47.08046v117.70115z m929.83908 103.106206a23.54023 23.54023 0 0 1-23.54023 23.54023l-823.908046 1.647816a23.54023 23.54023 0 0 1-23.54023-23.540229v-258.942529c0-329.563218 303.668966-365.57977 434.788046-365.815173s435.494253 34.604138 436.20046 363.931954z m105.46023-105.224827h-47.08046v-117.70115h47.08046v117.70115z" fill="#3F4651" /><path d="M464.684138 135.827126l22.363218-19.53839 40.018391 62.381609a30.131494 30.131494 0 0 0 25.423448 13.888735h2.824828a30.131494 30.131494 0 0 0 25.188046-19.067586l20.715402-79.095172 21.186207 74.387126v2.118621a30.366897 30.366897 0 0 0 52.494713 6.826667l30.366896-57.202759 13.182529 12.947126a30.131494 30.131494 0 0 0 21.186207 8.709886h57.673563a23.54023 23.54023 0 0 0 23.54023-23.54023 23.54023 23.54023 0 0 0-23.54023-23.54023h-50.140689l-23.54023-23.54023a30.366897 30.366897 0 0 0-45.668046 3.766437l-21.42161 40.01839L629.465747 19.302989a30.131494 30.131494 0 0 0-28.012873-19.067587 30.131494 30.131494 0 0 0-28.012874 19.067587l-26.60046 101.693793-29.660689-47.08046a30.366897 30.366897 0 0 0-20.48-13.653333 30.837701 30.837701 0 0 0-23.54023 6.826666l-32.250115 28.248276h-60.027586a23.54023 23.54023 0 0 0-23.54023 23.54023 23.54023 23.54023 0 0 0 23.54023 23.54023h66.148046a31.308506 31.308506 0 0 0 17.655172-6.591265zM776.121379 532.950805H404.421149A121.232184 121.232184 0 0 0 282.482759 639.352644a117.701149 117.701149 0 0 0 117.701149 129.000459h371.70023a121.232184 121.232184 0 0 0 121.938391-106.401839 117.701149 117.701149 0 0 0-117.70115-129.000459z m0 188.321839H402.302529a72.503908 72.503908 0 0 1-72.268506-56.496552 70.62069 70.62069 0 0 1 68.972874-84.744828h373.81885a72.503908 72.503908 0 0 1 72.268506 56.496552 70.62069 70.62069 0 0 1-68.502069 84.744828z" fill="#3F4651" /></svg></div>
                 <h3 class="font-semibold text-sm group-hover:text-blue-600 transition-colors" style="color:#1f2937">AI 开发助手</h3>
             </div>
-            <p class="text-xs mb-2.5 whitespace-pre-line" style="color:#6b7280">基于开发手册本地检索开展智能问答，并支持在 IDEA 内进行流式 AI 会话，回答语言跟随插件设置。</p>
+            <p class="text-xs mb-2.5 whitespace-pre-line" style="color:#6b7280"><span data-en="Ask about files, classes or selected code with the V6 manual. Inspect the steps, jump to sources and review a diff before replacing a selection.">引用项目文件、类或选区，结合 V6 手册提问。可查看执行步骤、定位来源，核对差异后替换选区。</span></p>
             <div class="flex flex-wrap gap-1"><span class="pill-badge px-2 py-0.5 rounded-full text-2xs">本地检索</span><span class="pill-badge px-2 py-0.5 rounded-full text-2xs">手册问答</span><span class="pill-badge px-2 py-0.5 rounded-full text-2xs">语言跟随</span></div>
         </div><div class="glass-card rounded-xl p-4 cursor-pointer group" data-manual="customization">
             <div class="flex items-center gap-2.5 mb-2.5">
@@ -258,7 +275,6 @@
 <footer class="w-full py-10 mt-8 border-t border-gray-200" role="contentinfo">
     <div class="max-w-6xl mx-auto px-4 flex flex-col items-center justify-center text-center">
         <p class="text-xs" style="color:#6b7280">© 2026 IMS V6 Code Assistant. All rights reserved.</p>
-        <script src="//cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js" defer></script>
         <dl class="visit-stats">
             <div class="visit-stat">
                 <dt class="visit-stat-label" data-zh="今日访问" data-en="Today">今日访问</dt>
@@ -272,7 +288,7 @@
     </div>
 </footer>
 
-<button id="backToTop" class="back-to-top" aria-label="回到顶部" title="回到顶部">
+<button id="backToTop" class="back-to-top" aria-label="回到顶部" data-en-label="Back to top" title="回到顶部">
     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg>
 </button>
 

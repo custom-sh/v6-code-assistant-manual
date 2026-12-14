@@ -242,6 +242,11 @@ code { padding: 2px 5px; border: 1px solid rgba(0,0,0,0.1); border-radius: 4px; 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
 }
+    .update-links { display:flex; flex-wrap:wrap; gap:10px 24px; margin-top:22px; }
+    .update-links a { font-size:15px; color:#0066c9; text-decoration:none; }
+    .update-links a:hover { text-decoration:underline; }
+    .release-card li { overflow-wrap:anywhere; }
+    .release-card code { white-space:normal; }
 </style>
 <link rel="stylesheet" href="shared-nav.css">
 <script src="shared-nav.js"></script>
@@ -251,15 +256,96 @@ code { padding: 2px 5px; border: 1px solid rgba(0,0,0,0.1); border-radius: 4px; 
 
 <main class="page-shell">
     <header class="page-header">
-        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-zh="当前插件版本 v1.2.7" data-en="Current plugin version v1.2.7">当前插件版本 v1.2.7</span></div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-zh="当前插件版本 v1.3.0" data-en="Current plugin version v1.3.0">当前插件版本 v1.3.0</span></div>
         <h1 data-zh="更新日志" data-en="Changelog">更新日志</h1>
+            <nav class="update-links" aria-label="相关手册" data-en-label="Related guides">
+                <a class="guide-link" href="manual.html#section-install"><span data-zh="安装与更新" data-en="Install and update">安装与更新</span> <span aria-hidden="true">→</span></a>
+                <a class="guide-link" href="manual.html#section-build"><span data-zh="构建说明" data-en="Build guide">构建说明</span> <span aria-hidden="true">→</span></a>
+                <a class="guide-link" href="manual.html#section-ai"><span data-zh="AI 使用说明" data-en="AI guide">AI 使用说明</span> <span aria-hidden="true">→</span></a>
+            </nav>
     </header>
     <div class="notes-layout">
-        <aside class="version-nav" aria-label="Version navigation">
+        <aside class="version-nav" aria-label="版本导航" data-en-label="Version navigation">
             <p class="version-nav-label" data-zh="版本记录" data-en="Versions">版本记录</p>
-            <nav class="version-links" id="versionLinks" aria-label="版本记录"></nav>
+            <nav class="version-links" id="versionLinks" aria-label="版本记录" data-en-label="Version history"></nav>
         </aside>
         <section class="release-list" id="rawNotes" aria-label="Release notes">
+            <h3>Version 1.3.0</h3>
+
+            <h4>Added</h4>
+            <ul>
+                <li><b>插件及新版 UI 支持 IntelliJ IDEA 2023.1 及以上版本。</b>项目配置、AI 配置和 AI 对话（含输入框）在 IDE 内嵌浏览器（JCEF）可用时自动启用新版界面。JCEF 不可用或页面加载失败时，自动回退到原生界面。</li>
+                <li>「构建项目」支持单独或同时构建 <code>integrate-server</code>。可识别或手选 Maven 工程，将 <code>target/integrate-server</code> 的完整内容打成 <code>integrate-server.zip</code>，保留启动脚本、配置、服务文件和可执行 JAR。</li>
+                <li>macOS 和 Linux 优先使用项目的 <code>make</code>、<code>clean</code> 或对应的 <code>.sh</code> 脚本。只有批处理的 V6 模板可直接调用 Maven 或 npm。未声明清理任务的前端会提示跳过。</li>
+                <li>AI 对话可以用 <code>@</code> 引用文件、目录和类，附加编辑器选区，查看只读助手的检索步骤和来源。支持编辑问题、停止、重试、继续回答和重新生成。</li>
+                <li>历史会话支持搜索和重命名，可按项目选择在本机保存问答。代码块可与选区对比，确认后才会替换，支持在 IDEA 中撤销。</li>
+                <li>AI 供应商选择「自定义」时可填写 HTTP 地址。HTTP 会明文传输密钥和内容，建议优先使用 HTTPS。</li>
+            </ul>
+
+            <h4>Changed</h4>
+            <ul>
+                <li>构建框按 IDEA 项目记住上次确认的输出目录、集成工程目录、模块组合和「保持当前版本」开关。首次默认保持版本。需要改版时取消勾选，插件只更新所选且版本不同的业务端，不改写集成服务的 POM。</li>
+                <li>Server、Web、PDA 和 PAD 的升级包改用 <code>ims-server.zip</code>、<code>ims-web.zip</code>、<code>ims-pda.zip</code> 和 <code>ims-pad.zip</code>，目录结构适配 IMS DevOps。集成服务完整包独立交付。</li>
+                <li>改进 AI 对话中的模型选择、上下文引用、任务进度和流式回答显示。原生界面保留提问、附加选区、停止和重试，<code>@</code> 引用候选和历史会话管理需使用新版界面。</li>
+                <li>建议将 IntelliJ IDEA 更新至团队环境支持的稳定版及其最新补丁，并保留 IDE 自带的 JetBrains Runtime。</li>
+            </ul>
+
+            <h4>Fixed</h4>
+            <ul>
+                <li>修复设置窗口较窄时版本文字逐字换行、底部操作难以找到的问题。长路径、端口和版本信息可在有限宽度内查看。</li>
+                <li>兼容旧版 Server 模板在 Unix 上生成的两处依赖目录。归档前检查入口、JAR 和站点资源，压缩失败或取消时保留原有 ZIP。</li>
+                <li>修复快速停止和重试后旧回答干扰新会话的问题。模型请求失败时可从原问题重试。</li>
+            </ul>
+
+            <hr/>
+            <h3>Version 1.2.9</h3>
+
+            <h4>Added</h4>
+            <ul>
+                <li>新增「问题反馈」入口（Tools → IMS V6 Code Assistant → 问题反馈）：点击打开 Gitee Issues 新建页，
+                    自动预填插件版本、IDE 版本与操作系统，用户只需填写问题本身。</li>
+            </ul>
+
+            <h4>Changed</h4>
+            <ul>
+                <li>不再写死兼容版本上限（<code>until-build</code>）：IDEA 新版本发布后可直接安装，无需等待插件更新适配。</li>
+                <li>二开源码导入写入文件后自动执行 IDEA 代码格式化，合并进已有 Controller 的方法按项目代码风格排版。</li>
+            </ul>
+
+            <h4>Fixed</h4>
+            <ul>
+                <li>修复二开源码导入合并进已有 Controller 时方法丢失、只合并了 <code>@Autowired</code> 字段的问题：
+                    反编译源码中的数组形式（<code>@PostMapping({"/x"})</code>）与跨行 <code>@RequestMapping(...)</code>
+                    注解无法被识别，方法被误判为已存在而跳过；现按括号配对解析映射注解，改按方法名与端点 URL 判重。</li>
+            </ul>
+
+            <hr/>
+            <h3>Version 1.2.8</h3>
+
+            <h4>Added</h4>
+            <ul>
+                <li>平台升级完成后自动标记文件变更到 SVN（均仅本地标记排入提交计划，不自动提交）：新写入的文件
+                    （如前端新增的平台包文件）自动执行 <code>svn add</code>，被替换移除的旧文件自动执行
+                    <code>svn rm</code> 排入删除，升级成功通知中显示标记结果；dist、node_modules 等可重建的
+                    产物/缓存目录不纳入标记。仅对 SVN 工作副本生效，Git 等其他版本控制项目不受影响；
+                    标记失败不影响升级结果，通知中会提示手动检查。</li>
+            </ul>
+
+            <h4>Changed</h4>
+            <ul>
+                <li>二开导入预览中不再显示 <code>XxxRun.java</code> 文件名后的「待添加模型注册」状态提示，避免与勾选状态混淆。</li>
+            </ul>
+
+            <h4>Fixed</h4>
+            <ul>
+                <li>修复二开功能菜单导入 Controller 时，被删除方法的前置注解（如 <code>@IgnoreAuthorityCheck</code>）
+                    残留为孤儿注解的问题：连同前置注解、Javadoc/注释及多余空行一起删除，保留方法的注解不受影响。</li>
+                <li>修复二开菜单导入生成的 Vue 中 <code>validateUrl</code>、<code>server.excuteParams</code> 等硬编码功能 URL
+                    未替换为项目路径的问题：此类请求在导入后仍指向原平台功能路径导致调用失败；现随功能路径一并替换，
+                    同前缀的其他功能 URL 不受影响。</li>
+            </ul>
+
+            <hr/>
 <h3>Version 1.2.7</h3>
 <h4>Added</h4>
 <ul>
@@ -440,7 +526,6 @@ code { padding: 2px 5px; border: 1px solid rgba(0,0,0,0.1); border-radius: 4px; 
 </main>
 <footer class="site-footer">
     <span data-zh="© 2026 IMS V6 Code Assistant" data-en="© 2026 IMS V6 Code Assistant">© 2026 IMS V6 Code Assistant</span>
-    <script src="//cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js" defer></script>
     <dl class="visit-stats">
         <div class="visit-stat">
             <dt class="visit-stat-label" data-zh="今日访问" data-en="Today">今日访问</dt>
@@ -454,7 +539,6 @@ code { padding: 2px 5px; border: 1px solid rgba(0,0,0,0.1); border-radius: 4px; 
 </footer>
 <script>
 (function () {
-    const STORAGE_KEY = 'ims-manual-lang';
     const dictionary = {
         'Version': 'Version',
         'Added': 'Added',
@@ -462,6 +546,33 @@ code { padding: 2px 5px; border: 1px solid rgba(0,0,0,0.1); border-radius: 4px; 
         'Fixed': 'Fixed'
     };
     const releaseTranslations = {
+    '1.3.0': [
+        "<b>The plugin and its new UI support IntelliJ IDEA 2023.1 and later.</b> Project settings, AI settings and AI chat (including the input box) use the new UI automatically when the embedded browser (JCEF) is available. If JCEF is unavailable or the page fails to load, the plugin falls back to native controls.",
+        "Build <code>integrate-server</code> alone or alongside other modules. Detect or choose its Maven project and package the entire <code>target/integrate-server</code> directory as <code>integrate-server.zip</code>, including scripts, configuration, service files and the executable JAR.",
+        "macOS and Linux prefer the module’s <code>make</code>, <code>clean</code> or equivalent <code>.sh</code> scripts. V6 templates with only batch files can use Maven or npm directly. A message explains when a frontend cleanup task is unavailable.",
+        "Reference project files, folders and classes with <code>@</code>, attach an editor selection and inspect the read-only assistant’s steps and sources. Edit questions, stop, retry, continue or regenerate a response.",
+        "Search and rename conversations and opt in to local history for each project. Compare a code block with the current selection, confirm before replacing and undo in IDEA.",
+        "Custom AI providers accept HTTP endpoints. HTTP sends keys and messages in plain text. Prefer HTTPS.",
+        "The build dialog remembers the output and integration folders, selected modules and version switch per project. Versions stay unchanged by default. Opt in to update only the selected modules whose versions differ. The integration POM is never rewritten.",
+        "The four upgrade files are now <code>ims-server.zip</code>, <code>ims-web.zip</code>, <code>ims-pda.zip</code> and <code>ims-pad.zip</code>, with paths for IMS DevOps recognition. Deliver the integration package separately.",
+        "Improved model selection, context references, progress and streaming in AI chat. Native chat supports questions, editor selections, stopping and retrying. The <code>@</code> picker and conversation history management require the new UI.",
+        "We recommend a stable IntelliJ IDEA release supported by your team, its latest patch and the bundled JetBrains Runtime.",
+        "Fixed wrapped version text and hard-to-reach actions in narrow Settings windows. Long paths, ports and versions remain accessible.",
+        "Handles split dependency folders in older Server templates on Unix. Validates entry points, JARs and site assets before packaging and preserves existing ZIPs on failure or cancellation.",
+        "Late responses after stopping and retrying no longer interfere with the current session. Retry failed requests from the original question."
+    ],
+    '1.2.9': [
+        "Report issues from Tools → IMS V6 Code Assistant. The Gitee form includes the plugin version, IDE version and operating system.",
+        "Removed the fixed <code>until-build</code> limit so a newer IDE can install the plugin.",
+        "Format imported customization code with IDEA after writing files. Methods merged into an existing Controller follow the project code style.",
+        "Fixed missing methods during Controller merges when a mapping used arrays or multiple lines. The importer matches annotations by balanced parentheses and checks method names and endpoint URLs before merging."
+    ],
+    '1.2.8': [
+        "After an upgrade in an SVN working copy, schedule added and removed files locally using <code>svn add</code> and <code>svn rm</code>. Generated directories such as dist and node_modules are excluded. The notification reports the result. No automatic commit is made, and Git projects are unaffected.",
+        "Removed the pending model registration label after <code>XxxRun.java</code> in the customization preview to avoid confusion with selection state.",
+        "Remove the annotations, Javadoc and excess whitespace belonging to deleted Controller methods while retaining annotations on methods that remain.",
+        "Rewrite hard-coded feature URLs in generated Vue code, including <code>validateUrl</code> and <code>server.excuteParams</code>. Other routes sharing a prefix are left unchanged."
+    ],
         '1.2.7': [
             'The code scanner now enforces business exception conventions: business modules must use <code>BusinessException</code>, while system failures use <code>SystemException</code>.',
             'Project initialization success notifications now report the actual number of completed modification items instead of grouping package, class, directory, and content changes as files.',
@@ -716,25 +827,20 @@ code { padding: 2px 5px; border: 1px solid rgba(0,0,0,0.1); border-radius: 4px; 
     });
 
     function applyLanguage(lang) {
-        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-        document.querySelectorAll('[data-zh][data-en]').forEach(function (node) {
-            node.textContent = lang === 'zh' ? node.dataset.zh : node.dataset.en;
-        });
-        document.querySelectorAll('[data-zh-html][data-en-html]').forEach(function (node) {
+        window.imsGuideLabels(lang);
+            document.querySelectorAll('[data-zh-html][data-en-html]').forEach(function (node) {
             node.innerHTML = lang === 'zh' ? node.dataset.zhHtml : node.dataset.enHtml;
         });
         document.title = lang === 'zh' ? '更新日志 - IMS V6 Code Assistant' : 'Changelog - IMS V6 Code Assistant';
         const latestLink = links.querySelector('.version-link');
         if (latestLink) latestLink.dataset.latest = lang === 'zh' ? '最新' : 'Latest';
-        document.getElementById('langLabel').textContent = lang === 'zh' ? 'EN' : '中';
-        document.getElementById('langToggle').title = lang === 'zh' ? 'Switch to English' : '切换到中文';
     }
 
-    let lang = localStorage.getItem(STORAGE_KEY) || 'zh';
+    let lang = window.imsGuideLanguage();
     applyLanguage(lang);
     document.getElementById('langToggle').addEventListener('click', function () {
         lang = lang === 'zh' ? 'en' : 'zh';
-        localStorage.setItem(STORAGE_KEY, lang);
+        window.imsSaveGuideLanguage(lang);
         applyLanguage(lang);
     });
 })();

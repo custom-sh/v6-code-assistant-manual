@@ -195,6 +195,16 @@
     .shared-lang-toggle { width: 48px; padding-inline: 8px; }
 }
 
+@media (max-width: 370px) {
+    .shared-nav-inner { width: calc(100% - 16px); gap: 4px; }
+    .shared-nav-leading { gap: 4px; }
+    .shared-nav-links { gap: 0; }
+    .shared-nav-link { padding-inline: 6px; }
+    .shared-nav-link::after { right: 6px; left: 6px; }
+    .shared-lang-toggle { width: 40px; height: 36px; justify-content: center; }
+    .shared-lang-toggle svg { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .shared-nav-link,
     .shared-nav-link::after,
